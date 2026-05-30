@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openfema-disaster-declarations"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenFEMA disaster declarations subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openfema-disaster-declarations"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openfema.disaster_declaration/list",
+  "openfema.disaster_declaration/get",
+  "openfema.disaster_declaration/schema",
+  "health/check",
+]
+subject_kinds = ["openfema.disaster_declaration"]
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_API_URL"
+description = "Optional OpenFEMA API URL. Defaults to https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_STATE"
+description = "Optional state or territory code filter, for example CA."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_TYPE"
+description = "Optional declaration type filter, for example DR, EM, or FM."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_INCIDENT_TYPE"
+description = "Optional incident type filter, for example Flood or Fire."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_FY"
+description = "Optional fiscal year declared filter."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_DECLARED_SINCE"
+description = "Optional declarationDate lower bound used in an OData filter."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_DECLARED_BEFORE"
+description = "Optional declarationDate upper bound used in an OData filter."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_LOCAL_QUERY"
+description = "Optional local text query applied to declaration rows after fetch."
+required = false
+
+[[env]]
+key = "OPENFEMA_DISASTER_DECLARATIONS_LIMIT"
+description = "Optional maximum declaration row count from 1 to 100. Defaults to 20."
+required = false
